@@ -12,9 +12,9 @@ services:
       retries: 10
 
   server:
-    # Build straight from the server repo so the repro needs no local checkout.
+    # Build straight from the official WSO2 server repo.
     build:
-      context: https://github.com/prdai-archive/wso2-fhir-server.git
+      context: https://github.com/wso2/fhir-server.git
       dockerfile: Dockerfile
     ports:
       - "9090:9090"

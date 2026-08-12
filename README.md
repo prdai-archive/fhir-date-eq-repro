@@ -13,7 +13,7 @@ overlaps the queried day.
 ## Layout
 
 - `docker-compose.yml` — PostgreSQL plus the FHIR server, built directly from
-  https://github.com/prdai-archive/wso2-fhir-server
+  https://github.com/wso2/fhir-server
 - `client/` — Ballerina client using the WSO2 healthcare SDK
   (`ballerinax/health.clients.fhir`, `ballerinax/health.fhir.r4`,
   `ballerinax/health.fhir.r4.international401`). It creates the three
