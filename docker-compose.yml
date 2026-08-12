@@ -1,0 +1,30 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: fhirdb
+      POSTGRES_USER: fhir
+      POSTGRES_PASSWORD: fhir
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fhir -d fhirdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  server:
+    # Build straight from the server repo so the repro needs no local checkout.
+    build:
+      context: https://github.com/prdai-archive/wso2-fhir-server.git
+      dockerfile: Dockerfile
+    ports:
+      - "9090:9090"
+    environment:
+      DATABASE_URL: postgres://fhir:fhir@db:5432/fhirdb?sslmode=disable&pool_max_conns=20
+      FHIR_CREATE_TABLES: "true"
+      SERVER_PORT: "9090"
+      BASE_URL: http://localhost:9090/fhir/r4
+      LOG_LEVEL: info
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
